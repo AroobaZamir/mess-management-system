@@ -1,30 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-dark: #0f172a; /* Deep Slate for background */
-  --color-brand-blue: #2563eb; /* Your University Blue */
-  --color-brand-surface: #1e293b; /* Slightly lighter for cards */
-  --font-sans: 'Inter', ui-sans-serif, system-ui;
-}
-
-/* Custom scrollbar for that clean dark look */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-brand-dark);
-}
-::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 10px;
-}
-
-@keyframes marquee {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
-}
-
-.animate-marquee {
-  display: inline-block;
-  animation: marquee 20s linear infinite;
+  /* Warm Dark Base */
+  --color-brand-dark: #0c0a09;    /* Stone-950 (Warm dark) */
+  --color-brand-surface: #1c1917; /* Stone-900 (Card background) */
+  
+  /* Appetite-Stimulating Accent */
+  --color-brand-primary: #f97316;  /* Vibrant Orange (Main Action) */
+  --color-brand-secondary: #fbbf24; /* Amber (Highlights) */
+  
+  /* University Identity (Keep it subtle) */
+  --color-brand-uni: #2563eb;      /* Your Uni Blue */
+  
+  --font-sans: 'Inter', system-ui;
 }

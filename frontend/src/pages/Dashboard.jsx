@@ -1,52 +1,82 @@
 const Dashboard = () => {
   return (
     <div className="space-y-8">
-      {/* Welcome Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-white">Hello, Student! 👋</h1>
-        <p className="text-slate-400 mt-2">
-          Welcome to NexusMess. Here is your status for today.
+      <header>
+        <h1 className="text-3xl font-black text-white tracking-tight">
+          Hungry, <span className="text-brand-primary">Student?</span> 🍽️
+        </h1>
+        <p className="text-stone-400 mt-2">
+          Here’s what’s cooking in the mess today.
         </p>
-      </div>
+      </header>
 
-      {/* Stats Grid */}
+      {/* Modern Stats with Warm Borders */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StatCard
-          title="Total Monthly Bill"
+          title="Mess Balance"
           value="Rs. 4,500"
           icon="💰"
-          color="blue"
+          trend="Paid"
         />
-        <StatCard title="Meals Taken" value="42" icon="🍲" color="green" />
         <StatCard
-          title="Current Status"
+          title="Meals Today"
+          value="02 / 03"
+          icon="🍲"
+          trend="Breakfast, Dinner"
+        />
+        <StatCard
+          title="Mess Status"
           value="Active"
-          icon="✅"
-          color="purple"
+          icon="🌟"
+          trend="Valid till 31 Mar"
         />
       </div>
 
-      {/* Today's Menu Preview */}
-      <div className="bg-brand-surface border border-slate-800 p-6 rounded-2xl">
-        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-          <span>📅</span> Today's Special
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 bg-slate-800/50 rounded-xl border border-slate-700">
-            <span className="text-brand-blue text-sm font-bold uppercase">
-              Breakfast
+      {/* Featured Menu Card - This should look the most attractive */}
+      <div className="relative overflow-hidden bg-brand-surface border border-stone-800 p-8 rounded-3xl shadow-2xl">
+        {/* Abstract Background Glow */}
+        <div className="absolute -top-24 -right-24 w-64 h-64 bg-brand-primary/10 rounded-full blur-3xl"></div>
+
+        <div className="relative z-10">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+            <span className="bg-brand-primary/20 p-2 rounded-lg text-brand-primary text-xl">
+              🥘
             </span>
-            <p className="text-lg text-slate-200 font-medium">
-              Paratha + Omelette + Tea
-            </p>
-          </div>
-          <div className="p-4 bg-slate-800/50 rounded-xl border border-slate-700">
-            <span className="text-brand-blue text-sm font-bold uppercase">
-              Dinner
-            </span>
-            <p className="text-lg text-slate-200 font-medium">
-              Chicken Biryani + Raita
-            </p>
+            Today's Menu
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="group cursor-pointer">
+              <div className="p-5 bg-stone-800/40 rounded-2xl border border-stone-700 group-hover:border-brand-primary transition-all">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-brand-secondary text-xs font-bold uppercase tracking-widest">
+                    Morning Breakfast
+                  </span>
+                  <span className="text-xs text-stone-500 font-mono">
+                    08:00 AM
+                  </span>
+                </div>
+                <p className="text-xl text-stone-100 font-bold italic">
+                  "Alu Paratha & Thick Yogurt"
+                </p>
+              </div>
+            </div>
+
+            <div className="group cursor-pointer">
+              <div className="p-5 bg-stone-800/40 rounded-2xl border border-stone-700 group-hover:border-brand-primary transition-all">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-brand-primary text-xs font-bold uppercase tracking-widest">
+                    Royal Dinner
+                  </span>
+                  <span className="text-xs text-stone-500 font-mono">
+                    08:30 PM
+                  </span>
+                </div>
+                <p className="text-xl text-stone-100 font-bold italic">
+                  "Chicken Biryani + Raita"
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -54,18 +84,18 @@ const Dashboard = () => {
   );
 };
 
-// Small Reusable Component inside the same file for now
-const StatCard = ({ title, value, icon, color }) => (
-  <div className="bg-brand-surface p-6 rounded-2xl border border-slate-800 hover:border-brand-blue transition-colors group">
-    <div className="flex justify-between items-start">
-      <div>
-        <p className="text-slate-400 text-sm font-medium">{title}</p>
-        <h3 className="text-2xl font-bold text-white mt-1">{value}</h3>
-      </div>
-      <span className="text-2xl group-hover:scale-110 transition-transform">
-        {icon}
+const StatCard = ({ title, value, icon, trend }) => (
+  <div className="bg-brand-surface p-6 rounded-2xl border border-stone-800 hover:scale-[1.02] transition-transform cursor-default">
+    <div className="flex justify-between items-center mb-4">
+      <span className="bg-stone-800 p-3 rounded-xl text-2xl">{icon}</span>
+      <span className="text-xs font-bold px-2 py-1 rounded bg-green-500/10 text-green-500 uppercase">
+        {trend}
       </span>
     </div>
+    <p className="text-stone-400 text-sm font-medium uppercase tracking-tighter">
+      {title}
+    </p>
+    <h3 className="text-3xl font-black text-white mt-1 italic">{value}</h3>
   </div>
 );
 

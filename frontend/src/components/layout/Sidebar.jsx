@@ -28,8 +28,8 @@ const Sidebar = () => {
             to={item.path}
             className={`flex items-center gap-3 p-3 rounded-xl transition-all ${
               location.pathname === item.path
-                ? "bg-brand-blue text-white shadow-lg shadow-blue-900/20"
-                : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                ? "bg-brand-primary text-white shadow-lg shadow-orange-900/40"
+                : "text-stone-400 hover:bg-stone-800 hover:text-brand-secondary"
             }`}
           >
             <span>{item.icon}</span>
