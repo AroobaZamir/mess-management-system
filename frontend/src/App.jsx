@@ -1,8 +1,28 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Layout from "./components/layout/Layout";
+
 function App() {
   return (
-    <div className="bg-blue-600 text-white p-10 text-2xl">
-      Tailwind v4 is working 🚀
-    </div>
+    <Router>
+      <Routes>
+        {/* Public Route */}
+        <Route path="/login" element={<Login />} />
+
+        {/* Protected Routes (Wrapped in Layout) */}
+        <Route
+          path="/"
+          element={
+            <Layout>
+              <Dashboard />
+            </Layout>
+          }
+        />
+
+        {/* We will add Menu, Profile, etc. here later today */}
+      </Routes>
+    </Router>
   );
 }
 
